@@ -85,7 +85,7 @@ document.querySelectorAll('.elbox').forEach(function(el) {
 
         // Если есть data-link, открываем в новой вкладке и выходим
         if (this.dataset.link) {
-            window.open(this.dataset.link, '_blank');
+            window.open(this.dataset.link, '_blank', 'noopener,noreferrer');
             return;
         }
 
@@ -108,46 +108,15 @@ document.querySelectorAll('.elbox').forEach(function(el) {
 });
 
 
-// --- PROJECTS: поиск, запасные иконки и лаймовый режим ---
-const projectCards = Array.from(document.querySelectorAll('.project-card'));
-const projectSearch = document.getElementById('project-search');
-const projectSearchEmpty = document.getElementById('project-search-empty');
-if (projectSearch) {
-    projectSearch.addEventListener('input', () => {
-        const query = projectSearch.value.trim().toLocaleLowerCase('ru');
-        let visibleCount = 0;
-        projectCards.forEach(card => {
-            const found = card.dataset.search.includes(query);
-            card.hidden = !found;
-            if (found) visibleCount++;
-        });
-        if (projectSearchEmpty) projectSearchEmpty.hidden = visibleCount > 0;
+// Keyboard navigation for the original project cards.
+document.querySelectorAll('#projects .elbox[data-link]').forEach(el => {
+    el.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            el.click();
+        }
     });
-}
-document.querySelectorAll('.project-icon img').forEach(img => {
-    const fallback = () => {
-        img.style.display = 'none';
-        const mark = img.nextElementSibling;
-        if (mark) mark.style.display = 'grid';
-    };
-    img.addEventListener('error', fallback, {once:true});
-    if (img.complete && img.naturalWidth === 0) fallback();
 });
-const vibeButton = document.getElementById('vibe-button');
-function applyLime(active) {
-    document.body.classList.toggle('lime-mode', active);
-    if (vibeButton) {
-        vibeButton.setAttribute('aria-pressed', String(active));
-        vibeButton.textContent = active ? '✦ LIME MODE: ON' : '✦ LIME MODE';
-    }
-}
-try { applyLime(localStorage.getItem('markol-lime-mode') === '1'); } catch (_) {}
-if (vibeButton) vibeButton.addEventListener('click', () => {
-    const active = !document.body.classList.contains('lime-mode');
-    applyLime(active);
-    try { localStorage.setItem('markol-lime-mode', active ? '1' : '0'); } catch (_) {}
-});
-
 // --- ALISKA: фото в доступном всплывающем окне ---
 const aliskaTrigger = document.getElementById('aliska-trigger');
 const aliskaModal = document.getElementById('aliska-modal');
