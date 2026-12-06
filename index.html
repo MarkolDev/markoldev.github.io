@@ -30,94 +30,61 @@
                         <h1>Люблю котиков 🐱🐱</h1>
                         <h1>Любимые сайты: <a href="https://tiktok.com" target="_blank">tiktok.com</a>, <a href="https://youtube.com" target="_blank">youtube.com</a>, <a href="https://markuiz.markol.fun/" target="_blank">markuiz.markol.fun</a></h1>
                         <h1>Занимаюсь программированием сайтов, приложений.</h1>
-                        <h1>Мечта: Pixel 10 ✅, <button id="aliska-trigger" type="button" class="inline-aliska" aria-haspopup="dialog" aria-controls="aliska-modal" title="Нажми и познакомься с Алиской">котёнок (Алиска) ✅ <span aria-hidden="true">↗</span></button></h1>
+                        <h1>Мечта: Pixel 10 ✅, <button id="aliska-trigger" type="button" class="inline-aliska" aria-haspopup="dialog" aria-controls="aliska-modal" title="Нажми и познакомься с Алиской">котёнок (Алиска) ✅</button></h1>
                         <h1>Любимая цитата: АВЫЩЛАЛВЫЩАЩФЗАЗЫВШОПФЛАЩЗПАЛВЫДПЛАФДЖВЫПЩШКЙЗУЦПЩЖДЛАЫВ</h1>
                     </div>
 
                     <!-- Блок PROJECTS (клик → сайт) -->
-                    <div class="block projects-block" id="projects">
+                    <div class="block" id="projects">
                         <p class="desc delay">-------- PROJECTS --------</p>
-                        <div class="project-toolbar">
-                            <label class="sr-only" for="project-search">Поиск по проектам</label>
-                            <input type="search" id="project-search" placeholder="🔎 Найти проект..." autocomplete="off">
-                            <button type="button" class="vibe-button" id="vibe-button" aria-pressed="false" title="Переключить лаймовое свечение">✦ LIME MODE</button>
+                        <div class="elcontainer" title="Нажмите на проект для перехода на сайт">
+                            <div class="elbox" info="markuiz" data-link="https://markuiz.markol.fun/" role="link" tabindex="0">
+                                <div>
+                                    <img src="https://markuiz.markol.fun/assets/favicons//favicon-t-48-256.ico" width="128px" alt="Маркуйз">
+                                </div>
+                                <div>
+                                    <h1>Маркуйз</h1>
+                                    <h3 class="link">Социальная сеть</h3>
+                                </div>
+                            </div>
+                            <div class="elbox" info="alisko" data-link="https://alisko.markol.fun/" role="link" tabindex="0">
+                                <div>
+                                    <img src="https://alisko.markol.fun/assets/icon.png" width="128px" alt="ALISKO">
+                                </div>
+                                <div>
+                                    <h1>ALISKO</h1>
+                                    <h3 class="link">Игра</h3>
+                                </div>
+                            </div>
+                            <div class="elbox" info="markol" data-link="https://markol.fun/" role="link" tabindex="0">
+                                <div>
+                                    <img src="https://markol.fun/static/logo.png" width="128px" alt="MARKOL">
+                                </div>
+                                <div>
+                                    <h1>MARKOL</h1>
+                                    <h3 class="link">Главный сайт</h3>
+                                </div>
+                            </div>
+                            <div class="elbox" info="nw" data-link="https://nw.markol.fun/" role="link" tabindex="0">
+                                <div>
+                                    <img src="https://nw.markol.fun/favicon.ico" width="128px" alt="NW">
+                                </div>
+                                <div>
+                                    <h1>NW</h1>
+                                    <h3 class="link">Веб-проект</h3>
+                                </div>
+                            </div>
+                            <div class="elbox" info="status" data-link="https://status.markol.fun/" role="link" tabindex="0">
+                                <div>
+                                    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%22102%22%20height%3D%22102%22%20rx%3D%2220%22%20fill%3D%22%23171717%22%20stroke%3D%22%23dedede%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M25%2067h18l10-25%2016%2048%2010-23h24%22%20stroke%3D%22white%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" width="128px" alt="STATUS">
+                                </div>
+                                <div>
+                                    <h1>STATUS</h1>
+                                    <h3 class="link">Статус сервисов</h3>
+                                </div>
+                            </div>
                         </div>
-                        <div class="projects-grid" id="projects-grid">
-                            <a class="project-card" href="https://markuiz.markol.fun/" target="_blank" rel="noopener noreferrer" data-search="маркуйз соцсеть публикации, чаты и свои люди markuiz.markol.fun" style="--project-color:#93ec3a">
-                                <span class="project-icon">
-                                    <img src="src/prico/markuiz.png" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">M</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">Маркуйз</span><span class="project-kind">Соцсеть</span></span>
-                                    <span class="project-desc">Публикации, чаты и свои люди</span>
-                                    <span class="project-domain">markuiz.markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="project-card" href="https://alisko.markol.fun/" target="_blank" rel="noopener noreferrer" data-search="alisko игра мир алиски, ирисок и приключений alisko.markol.fun" style="--project-color:#ffd18a">
-                                <span class="project-icon">
-                                    <img src="https://alisko.markol.fun/favicon.ico" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">A</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">ALISKO</span><span class="project-kind">Игра</span></span>
-                                    <span class="project-desc">Мир Алиски, ирисок и приключений</span>
-                                    <span class="project-domain">alisko.markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="project-card" href="https://markol.fun/" target="_blank" rel="noopener noreferrer" data-search="markol главный сайт вход в экосистему markol markol.fun" style="--project-color:#b0f3ff">
-                                <span class="project-icon">
-                                    <img src="https://markol.fun/favicon.ico" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">M</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">MARKOL</span><span class="project-kind">Главный сайт</span></span>
-                                    <span class="project-desc">Вход в экосистему Markol</span>
-                                    <span class="project-domain">markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="project-card" href="https://nw.markol.fun/" target="_blank" rel="noopener noreferrer" data-search="nw веб-проект отдельный проект в системе markol nw.markol.fun" style="--project-color:#b0bfff">
-                                <span class="project-icon">
-                                    <img src="https://nw.markol.fun/favicon.ico" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">N</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">NW</span><span class="project-kind">Веб-проект</span></span>
-                                    <span class="project-desc">Отдельный проект в системе Markol</span>
-                                    <span class="project-domain">nw.markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="project-card" href="https://status.markol.fun/" target="_blank" rel="noopener noreferrer" data-search="status мониторинг состояние сервисов и инциденты status.markol.fun" style="--project-color:#75e1b5">
-                                <span class="project-icon">
-                                    <img src="https://status.markol.fun/favicon.ico" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">S</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">STATUS</span><span class="project-kind">Мониторинг</span></span>
-                                    <span class="project-desc">Состояние сервисов и инциденты</span>
-                                    <span class="project-domain">status.markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                            <a class="project-card" href="https://bugs.markol.fun/" target="_blank" rel="noopener noreferrer" data-search="bugs баг-репорты нашёл баг? отправь сюда bugs.markol.fun" style="--project-color:#fcb8e4">
-                                <span class="project-icon">
-                                    <img src="https://bugs.markol.fun/favicon.ico" alt="" loading="lazy" decoding="async">
-                                    <span class="project-icon-fallback" aria-hidden="true">B</span>
-                                </span>
-                                <span class="project-body">
-                                    <span class="project-topline"><span class="project-name">BUGS</span><span class="project-kind">Баг-репорты</span></span>
-                                    <span class="project-desc">Нашёл баг? Отправь сюда</span>
-                                    <span class="project-domain">bugs.markol.fun</span>
-                                </span>
-                                <span class="project-arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                        <p id="project-search-empty" class="project-empty" hidden>Ничего не нашлось. Даже Алиска удивлена 🐈</p>
-                        <p class="project-footer">Собираю маленькую интернет-вселенную. И это ещё не все проекты.</p>
+                        <p style="margin-top: 20px; opacity: 0.7; text-align: center; font-style: italic;">И это ещё не все проекты!</p>
                     </div>
 
                     <!-- Блок DEVICES -->
@@ -205,7 +172,7 @@
                         <div class="elcontainer" title="Нажмите для просмотра подробной информации">
                             <div class="elbox" info="markuiz_social">
                                 <div>
-                                    <img src="src/prico/markuiz.png" width="128px" alt="Маркуйз">
+                                    <img src="https://markuiz.markol.fun/assets/favicons//favicon-t-48-256.ico" width="128px" alt="Маркуйз">
                                 </div>
                                 <div>
                                     <h1 class="link"><a class="channel" href="https://markuiz.markol.fun/markol" target="_blank">@markol</a></h1>
