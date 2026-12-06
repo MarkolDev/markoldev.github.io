@@ -106,3 +106,80 @@ document.querySelectorAll('.elbox').forEach(function(el) {
         }
     });
 });
+
+
+// --- PROJECTS: поиск, запасные иконки и лаймовый режим ---
+const projectCards = Array.from(document.querySelectorAll('.project-card'));
+const projectSearch = document.getElementById('project-search');
+const projectSearchEmpty = document.getElementById('project-search-empty');
+if (projectSearch) {
+    projectSearch.addEventListener('input', () => {
+        const query = projectSearch.value.trim().toLocaleLowerCase('ru');
+        let visibleCount = 0;
+        projectCards.forEach(card => {
+            const found = card.dataset.search.includes(query);
+            card.hidden = !found;
+            if (found) visibleCount++;
+        });
+        if (projectSearchEmpty) projectSearchEmpty.hidden = visibleCount > 0;
+    });
+}
+document.querySelectorAll('.project-icon img').forEach(img => {
+    const fallback = () => {
+        img.style.display = 'none';
+        const mark = img.nextElementSibling;
+        if (mark) mark.style.display = 'grid';
+    };
+    img.addEventListener('error', fallback, {once:true});
+    if (img.complete && img.naturalWidth === 0) fallback();
+});
+const vibeButton = document.getElementById('vibe-button');
+function applyLime(active) {
+    document.body.classList.toggle('lime-mode', active);
+    if (vibeButton) {
+        vibeButton.setAttribute('aria-pressed', String(active));
+        vibeButton.textContent = active ? '✦ LIME MODE: ON' : '✦ LIME MODE';
+    }
+}
+try { applyLime(localStorage.getItem('markol-lime-mode') === '1'); } catch (_) {}
+if (vibeButton) vibeButton.addEventListener('click', () => {
+    const active = !document.body.classList.contains('lime-mode');
+    applyLime(active);
+    try { localStorage.setItem('markol-lime-mode', active ? '1' : '0'); } catch (_) {}
+});
+
+// --- ALISKA: фото в доступном всплывающем окне ---
+const aliskaTrigger = document.getElementById('aliska-trigger');
+const aliskaModal = document.getElementById('aliska-modal');
+const aliskaClose = document.getElementById('aliska-close');
+function closeAliska() {
+    if (!aliskaModal || aliskaModal.hidden) return;
+    aliskaModal.hidden = true;
+    aliskaModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('aliska-is-open');
+    if (aliskaTrigger) aliskaTrigger.focus();
+}
+if (aliskaTrigger && aliskaModal && aliskaClose) {
+    aliskaTrigger.addEventListener('click', () => {
+        aliskaModal.hidden = false;
+        aliskaModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('aliska-is-open');
+        aliskaClose.focus();
+    });
+    aliskaClose.addEventListener('click', closeAliska);
+    aliskaModal.addEventListener('click', event => { if (event.target === aliskaModal) closeAliska(); });
+    document.addEventListener('keydown', event => {
+        if (aliskaModal.hidden) return;
+        if (event.key === 'Escape') closeAliska();
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            aliskaClose.focus();
+        }
+    });
+    const photo = aliskaModal.querySelector('.aliska-photo-frame img');
+    if (photo) photo.addEventListener('error', () => {
+        photo.hidden = true;
+        const alt = photo.nextElementSibling;
+        if (alt) alt.hidden = false;
+    });
+}
