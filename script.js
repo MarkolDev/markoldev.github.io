@@ -72,7 +72,7 @@ var infos = {
             "<h1>Маркуйз</h1>",
             "<h3>Моя страница</h3>",
             "<p>Мой профиль в социальной сети Маркуйз.</p>",
-            "<p><a href='https://markuiz.markol.fun/markol' target='_blank'>Перейти в профиль</a></p>"
+            "<p><a id='markuiz-detail-link' href='https://markuiz.markol.fun/markol' target='_blank' rel='noopener noreferrer'>Перейти в профиль</a></p>"
         ]
     }
 };
@@ -100,6 +100,9 @@ document.querySelectorAll('.elbox').forEach(function(el) {
         }
         this.classList.add('active');
         document.getElementById('infocontainer').innerHTML = infos[this.getAttribute('info')].text.join('');
+        const profileLink = document.getElementById('markuiz-profile-link');
+        const detailLink = document.getElementById('markuiz-detail-link');
+        if (profileLink && detailLink) detailLink.href = profileLink.href;
         document.getElementById('infocontainer').insertAdjacentHTML('afterbegin', `<div class="closebutton" onclick="document.querySelector('.elbox.active').click()">Закрыть</div>`);
         if (document.getElementById('infocontainer').classList.contains('hide')) {
             document.getElementById('infocontainer').classList.remove('hide');
@@ -126,14 +129,20 @@ function closeAliska() {
     aliskaModal.hidden = true;
     aliskaModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('aliska-is-open');
-    if (aliskaTrigger) aliskaTrigger.focus();
+    if (aliskaTrigger) {
+        aliskaTrigger.setAttribute('aria-expanded', 'false');
+        aliskaTrigger.focus({preventScroll: true});
+    }
 }
 if (aliskaTrigger && aliskaModal && aliskaClose) {
-    aliskaTrigger.addEventListener('click', () => {
+    aliskaTrigger.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        aliskaTrigger.setAttribute('aria-expanded', 'true');
         aliskaModal.hidden = false;
         aliskaModal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('aliska-is-open');
-        aliskaClose.focus();
+        aliskaClose.focus({preventScroll: true});
     });
     aliskaClose.addEventListener('click', closeAliska);
     aliskaModal.addEventListener('click', event => { if (event.target === aliskaModal) closeAliska(); });

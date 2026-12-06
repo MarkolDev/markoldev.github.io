@@ -500,7 +500,19 @@ a.channel {
 #projects .elbox img { aspect-ratio: 1 / 1; object-fit: contain; display: block; }
 #projects .elbox:focus-visible { outline: 1px solid white; outline-offset: -1px; }
 /* Aliska: monochrome glass, consistent with the original site. */
-.inline-aliska { background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+.inline-aliska {
+    -webkit-appearance: none; appearance: none; display: inline-block;
+    background: none; border: 0; color: inherit; font: inherit; line-height: inherit;
+    padding: 0; margin: 0; text-align: inherit; vertical-align: baseline;
+    cursor: pointer; touch-action: manipulation; pointer-events: auto;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em;
+}
+.inline-aliska:active { opacity: .7; }
+.background { pointer-events: none; }
+@media (pointer: coarse) {
+    .inline-aliska { min-height: 44px; min-width: 44px; }
+    .aliska-close { min-height: 44px; min-width: 44px; touch-action: manipulation; }
+}
 .inline-aliska:hover, .inline-aliska:focus-visible { color: white; text-shadow: 0 0 .4rem rgba(255,255,255,.65); }
 .aliska-modal[hidden], .aliska-photo-frame [hidden] { display: none !important; }
 .aliska-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.65); backdrop-filter: blur(20px); overflow: auto; box-sizing: border-box; }
