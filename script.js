@@ -1,16 +1,9 @@
 var infos = {
     // ----- PROJECTS ----- (информация не используется, т.к. открывается ссылка)
-    "kuizsmp": {
-        "text": [
-            "<h1>KuizSMP</h1>",
-            "<h3>Майнкрафт сервер</h3>",
-            "<p>Сервер для игры с друзьями. Версия 1.20+.</p>"
-        ]
-    },
     "markuiz": {
         "text": [
             "<h1>Маркуйз</h1>",
-            "<h3>Социальная сеть</h3>",
+            "<h3>Новая версия соцсети</h3>",
             "<p>Моя собственная соцсеть для общения и публикаций.</p>"
         ]
     },
@@ -26,15 +19,15 @@ var infos = {
     "notebook": {
         "text": [
             "<h1>Ноутбук</h1>",
-            "<h3>Lenovo T14s</h3>",
-            "<p>11th Gen Intel Core i7-1185G7 @ 3.00GHz, 32 GB DDR4 RAM, 512 GB NVMe SSD, сенсорный экран, поддержка Windows Hello, Intel Iris Xe Graphics</p>"
+            "<h3>Lenovo ThinkPad T14s / X280</h3>",
+            "<p>T14s: Intel Core i7-1185G7, 32 GB RAM, 512 GB NVMe SSD, сенсорный экран и Windows Hello. X280 теперь используется как ноутбук, а не сервер.</p>"
         ]
     },
     "server": {
         "text": [
             "<h1>Сервер</h1>",
-            "<h3>Lenovo X280</h3>",
-            "<p>Intel Core i5-8350U, 8 GB RAM, 256 GB NVMe. Используется как хост для соцсети и майнкрафт-серверов.</p>"
+            "<h3>Не скажу :)</h3>",
+            "<p>Сервер есть, но где и на чём он работает — не скажу :)</p>"
         ]
     },
     "phone": {
@@ -53,9 +46,9 @@ var infos = {
     },
     "oldphone": {
         "text": [
-            "<h1>Кирпич</h1>",
-            "<h3>Poco M4 Pro</h3>",
-            "<p>Старый телефон, теперь лежит без дела (кирпич).</p>"
+            "<h1>POCO M4 Pro</h1>",
+            "<h3>Evolution X 11.4</h3>",
+            "<p>Восстановлен после кирпича и прошит на Evolution X 11.4 (Android 16).</p>"
         ]
     },
     "nas": {
@@ -69,7 +62,7 @@ var infos = {
         "text": [
             "<h1>Планшет</h1>",
             "<h3>Xiaomi Pad 5</h3>",
-            "<p>Использую для потребления контента и рисования.</p>"
+            "<p>Смотрю видео, рисую и иногда залипаю в интернете.</p>"
         ]
     },
 
@@ -79,7 +72,7 @@ var infos = {
             "<h1>Маркуйз</h1>",
             "<h3>Моя страница</h3>",
             "<p>Мой профиль в социальной сети Маркуйз.</p>",
-            "<p><a href='https://markuiz.markoldev15.crazedns.ru/markol' target='_blank'>Перейти в профиль</a></p>"
+            "<p><a href='https://markuiz.markol.fun/markol' target='_blank'>Перейти в профиль</a></p>"
         ]
     }
 };
@@ -92,7 +85,7 @@ document.querySelectorAll('.elbox').forEach(function(el) {
 
         // Если есть data-link, открываем в новой вкладке и выходим
         if (this.dataset.link) {
-            window.open(this.dataset.link, '_blank');
+            window.open(this.dataset.link, '_blank', 'noopener,noreferrer');
             return;
         }
 
@@ -113,3 +106,49 @@ document.querySelectorAll('.elbox').forEach(function(el) {
         }
     });
 });
+
+
+// Keyboard navigation for the original project cards.
+document.querySelectorAll('#projects .elbox[data-link]').forEach(el => {
+    el.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            el.click();
+        }
+    });
+});
+// --- ALISKA: фото в доступном всплывающем окне ---
+const aliskaTrigger = document.getElementById('aliska-trigger');
+const aliskaModal = document.getElementById('aliska-modal');
+const aliskaClose = document.getElementById('aliska-close');
+function closeAliska() {
+    if (!aliskaModal || aliskaModal.hidden) return;
+    aliskaModal.hidden = true;
+    aliskaModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('aliska-is-open');
+    if (aliskaTrigger) aliskaTrigger.focus();
+}
+if (aliskaTrigger && aliskaModal && aliskaClose) {
+    aliskaTrigger.addEventListener('click', () => {
+        aliskaModal.hidden = false;
+        aliskaModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('aliska-is-open');
+        aliskaClose.focus();
+    });
+    aliskaClose.addEventListener('click', closeAliska);
+    aliskaModal.addEventListener('click', event => { if (event.target === aliskaModal) closeAliska(); });
+    document.addEventListener('keydown', event => {
+        if (aliskaModal.hidden) return;
+        if (event.key === 'Escape') closeAliska();
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            aliskaClose.focus();
+        }
+    });
+    const photo = aliskaModal.querySelector('.aliska-photo-frame img');
+    if (photo) photo.addEventListener('error', () => {
+        photo.hidden = true;
+        const alt = photo.nextElementSibling;
+        if (alt) alt.hidden = false;
+    });
+}

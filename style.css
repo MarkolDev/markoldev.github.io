@@ -495,3 +495,23 @@ a.channel {
         font-weight: bold;
     }
 }
+
+/* Projects: original main card layout, consistent icon dimensions. */
+#projects .elbox img { aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+#projects .elbox:focus-visible { outline: 1px solid white; outline-offset: -1px; }
+/* Aliska: monochrome glass, consistent with the original site. */
+.inline-aliska { background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+.inline-aliska:hover, .inline-aliska:focus-visible { color: white; text-shadow: 0 0 .4rem rgba(255,255,255,.65); }
+.aliska-modal[hidden], .aliska-photo-frame [hidden] { display: none !important; }
+.aliska-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.65); backdrop-filter: blur(20px); overflow: auto; box-sizing: border-box; }
+.aliska-dialog { position: relative; width: min(100%, 390px); padding: 30px; border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.65); backdrop-filter: blur(100px); text-align: center; box-sizing: border-box; animation: aliskaPop 250ms ease-out both; }
+.aliska-close { position: absolute; top: 10px; right: 12px; cursor: pointer; color: white; border: 0; background: none; font: inherit; font-size: 22px; }
+.aliska-photo-frame { width: min(100%, 280px); aspect-ratio: 1; margin: 8px auto 20px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+.aliska-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aliska-photo-fallback { font-size: 80px; }
+.aliska-eyebrow { color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: 12px; }
+.aliska-dialog h2 { font-weight: 300; margin-bottom: 10px; }
+.aliska-subtitle { font-size: .95rem; line-height: 1.5; }
+.aliska-disclaimer { margin-top: 12px; font-size: .75rem; color: gray; }
+@keyframes aliskaPop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .aliska-dialog { animation: none; } }
